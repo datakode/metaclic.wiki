@@ -1,3 +1,3 @@
-- Recherche et affichage de jeux de données
-- Générateur de code
+- Intégration d'un catalogue de données ouvertes dans un site Internet
+- Générateur de code de'intégration
 - Carte d'un jeu de données
