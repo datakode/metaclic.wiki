@@ -1,4 +1,33 @@
-## personnalisation
+## Paramètres
+Le code généré par notre (générateur de code)[http://datakode.github.io/metaclic/exemples/script_generator.html] vous permet de générer le code suivant :
+```
+       <script>window.jQuery || document.write("<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.0/jquery.min.js'><\/script>")</script>
+
+<!-- chargement feuille de style font-awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+
+<script src="https://unpkg.com/metaclic/dist/metaclic.js"></script>
+<div class="Metaclic-data"
+   data-q=""
+   data-organizations="534fffb3a3a7292c64a78129"
+   data-background_layers="OSM-Fr,Positron,Outdoors_OSM,Hydda"
+   data-page_size="10"
+></div>
+```
+Ce script inclue les paramètres suivants : 
+  - data-organizations: ID des organisations proposées dans le menu déroulant
+  - data-q: recherche initiale (optionnel)
+  - data-page_size: nombre de résultat par page (optionnel)
+
+Il est possible de rajouter d'autres paramètres : 
+  - data-sort: tri des résulats, valeurs possibles ['title','created','last_modified','followers','reuses',false] si false le menu est masqué (optionnel, default: title)
+  - data-sharelink: boolean si true, affiche le lien de partage (optionnel, default: false)
+
+l'ensemble des paramètres de l'API Metaclic [GET /datasets/](https://www.data.gouv.fr/fr/apidoc/#!/datasets/list_datasets) sont utilisables
+
+ex: `data-tag='transport'`
+
+## Personnalisation
 
 Vous pouvez personnaliser l'affichage en utilisant des templates [handlebars](http://handlebarsjs.com/)
 voici les identifiants et templates par défaut utilisés:
