@@ -6,5 +6,9 @@ Ce générateur de code permet de sélectionner les organismes pour lesquels vou
 
 Suite à cette sélection, le code à intégrer à votre site est généré ainsi qu'une prévisualisation du rendu du catalogue.
 
+[[images/wiki_generator_2.png]]
+
+Copiez le code javascript généré et collez le dans le code de la page de votre site Internet où vous souhaitez afficher le catalogue. Il est possible de paramétrer l'affichage de votre catalogue. Pour ce faire, la documentation est disponible [ici](https://github.com/datakode/metaclic/wiki/Personnalisation).
+
 
 
