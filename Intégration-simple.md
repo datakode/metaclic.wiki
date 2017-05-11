@@ -3,6 +3,7 @@ Afin d'intégrer metaClic dans votre propre site Internet, vous pouvez utiliser 
 Ce générateur de code permet de sélectionner les organismes pour lesquels vous voulez voir apparaître les jeux de données dans votre catalogue. Si vous n'avez pas encore publié de données ouvertes, nous vous invitons à  à créer votre organisme et à cataloguer vos données sur [data.gouv.fr](http://www.data.gouv.fr). Vous retrouverez ainsi votre organisme dans la liste.
 
 [[images/wiki_generator_1.png]]
+[[images/logo_metaclic.png]]
 
 Suite à cette sélection, le code à intégrer à votre site est généré ainsi qu'une prévisualisation du rendu du catalogue.
 
