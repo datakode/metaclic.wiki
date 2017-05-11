@@ -1,0 +1,8 @@
+- Intégration d'un catalogue de données ouvertes dans un site Internet
+- Recherche par facettes
+- Pagination
+- Affichage de la carte de l'emprise du jeu de données
+- Affichage d'une carte de visualisation d'un jeu de données au format geojson
+- Générateur de code d'intégration
+- Personnalisation des information affichées dans le catalogue
+- Intégration d'une carte d'un jeu de données au format geojson dans un site Internet
