@@ -1,8 +1,8 @@
 (#some-markdown-heading) so your link should look like so:
 
-[Paramètres](#parametres)
+[Paramètres](#Paramètres)
+[Personnalisation](#Personnalisation)
 
-(#parametres)
 ## Paramètres
 Le code généré par notre [générateur de code](http://datakode.github.io/metaclic/exemples/script_generator.html) vous permet de générer le code suivant :
 ```
