@@ -3,6 +3,7 @@
 [Paramètres](#Paramètres)
 [Personnalisation](#Personnalisation)
 
+(#Paramètres)
 ## Paramètres
 Le code généré par notre [générateur de code](http://datakode.github.io/metaclic/exemples/script_generator.html) vous permet de générer le code suivant :
 ```
@@ -31,7 +32,7 @@ Il est possible de rajouter d'autres paramètres :
 l'ensemble des paramètres de l'API Metaclic [GET /datasets/](https://www.data.gouv.fr/fr/apidoc/#!/datasets/list_datasets) sont utilisables
 
 ex: `data-tag='transport'`
-
+(#Personnalisation)
 ## Personnalisation
 
 Vous pouvez personnaliser l'affichage en utilisant des templates [handlebars](http://handlebarsjs.com/)
