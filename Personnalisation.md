@@ -266,13 +266,5 @@ voici les identifiants et templates par défaut utilisés:
 ```
 ##  exemple de personnalisation
 
-http://datakode.github.io/metaclic/exemples/exemple2.html
+http://datakode.github.io/metaclic/exemples/exemple_personnalisation.html
 
-
-## Integration carte simple
-
-http://datakode.github.io/metaclic/exemples/exemple_map.html
-
-http://datakode.github.io/metaclic/exemples/exemple_map2.html
-
-http://datakode.github.io/metaclic/exemples/exemple_map3.html
