@@ -21,6 +21,7 @@ Le code généré par notre [générateur de code](http://datakode.github.io/met
 Ce script inclue les paramètres suivants : 
   - data-organizations: ID des organisations dont les jeux de données seront intégrés dans le catalogue
   - data-q: recherche initiale (optionnel)
+  - data-background_layers: fonds de plan disponibles dans les carte, valeurs possibles ['OSM-Fr','Positron','Outdoors_OSM','OSM_Roads','Dark_Matter','OpenStreetMap','Toner','Landscape','Transport','HOTOSM_style','OpenCycleMap','Watercolor','hikebikemap','OSM-monochrome','Hydda','OpenTopoMap','OpenRiverboatMap']
   - data-page_size: nombre de résultat par page (optionnel)
  
 
