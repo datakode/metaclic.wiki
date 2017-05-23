@@ -340,79 +340,92 @@ voici les identifiants et templates par défaut utilisés:
  - **metaclic_template_dataset** (affichage de la fiche)
 ```
 <script id='metaclic_template_dataset' type="text/x-handlebars-template">
-        <div class="dataset" data-dataset="{{id}}">
+<div class="dataset" data-dataset="{{id}}">
 
-                <div class='dataset-info'>
-                    <blockquote>{{md description }}</blockquote>
-                    {{#if extras.remote_url}}
-                    <a class="site_link" href="{{extras.remote_url}}" target=_blank>
-                        Voir le site original
-                </a>
-                {{/if}}
-                <p class="published_on">
-                        {{_ 'published_on' }} {{dt created_at}}
-                        {{_ 'and_modified_on'}} {{dt last_modified}}
-                        {{_ 'by'}} <a title="{{organization.name}}" href="{{organization.page}}">{{organization.name}}</a>
-                </p>
+        <div class=dataset-info>
+            <blockquote>{{md description }}</blockquote>
+             {{#if extras.remote_url}}
+            <a class="site_link" href="{{extras.remote_url}}" target=_blank>
+                Voir le site original
+            </a>
+             {{/if}}
+            <p class="published_on">
+                {{_ published_on }} {{dt created_at}}
+                {{_ and_modified_on}} {{dt last_modified}}
+                {{_ by}} <a title="{{organization.name}}" href="{{organization.page}}">{{organization.name}}</a>
+            </p>
         </div>
 
         <div class="resources-list">
-                <h3>{{_ 'Resources'}}</h3>
-                {{#each resources}}
-                <div data-checkurl="/api/1/datasets/checkurl/" itemtype="http://schema.org/DataDownload" itemscope="itemscope" id="resource-{{id}}">
+            <h3>{{_ Resources}}</h3>
+            {{#each resources}}
+            <div data-checkurl="/api/1/datasets/checkurl/" itemtype="http://schema.org/DataDownload" itemscope="itemscope" id="resource-{{id}}">
 
-                        <a href="{{url}}" data-size="{{filesize}}" data-format="{{format}}" data-title="{{title}}" data-id="{{id}}" itemprop="url" target=_blank>
-                            <h4>
-                                <span data-format="{{format}}">
-                                    {{format}}
-                                </span>
-                                {{title}}
-                                <p>Dernière modification le {{dt last_modified}}</p>
-                            </h4>
-                        </a>
-                </div>
-        {{/each}}
+                <a href="{{url}}" data-size="{{filesize}}" data-format="{{uppercase format}}" data-map_title="{{../title}}" data-title="{{title}}" data-id="{{id}}" itemprop="url" target=_blank>
+                    <h4>
+                        <span data-format="{{uppercase format}}">
+                            {{uppercase format}}
+                        </span>
+                        {{title}}
+                        <p>
+                            Dernière modification le {{dt last_modified}}
+                        </p>
+                    </h4>
+                </a>
+
+            </div>
+            {{/each}}
         </div>
 
         <div class="meta">
-                <div class="producer">
-                        <h3>{{_ 'Producer'}}</h3>
-                        <a title="{{organization.name}}" href="{{organization.page}}">
-                            <img class="organization-logo producer" alt="{{organization.name}}" src="{{fulllogo organization.logo}}"><br>
-                            <span class="name">{{organization.name}}</span>
-                        </a>
-                </div>
+
+            <div class="producer">
+                <h3>{{_ Producer}}</h3>
+                <a title="{{organization.name}}" href="{{organization.page}}">
+                    <img class="organization-logo producer" alt="{{organization.name}}" src="{{fulllogo organization.logo}}"><br>
+                    <span class="name">
+                        {{organization.name}}
+                    </span>
+                </a>
+            </div>
 
 
-                <div class="info">
-                        <h3>{{_ 'Informations'}}</h3>
-                        <ul>
-                                <li title="{{_ 'License'}}" rel="tooltip">
-                                        <i class="fa fa-copyright"></i>
-                                        <!--a href="http://opendatacommons.org/licenses/odbl/summary/"-->{{_ license}}<!--/a-->
-                                </li>
-                                <li title="{{_ 'Frequency'}}" rel="tooltip">
-                                        <span class="fa fa-clock-o"></span>
-                                        {{_ frequency}}
-                                </li>
-                                <li title="{{_ 'Spatial granularity'}}"  rel="tooltip">
-                                        <span class="fa fa-bullseye"></span>
-                                        {{_ spatial.granularity}}
-                                </li>
-                        </ul>
-                        <ul class="spatial_zones">
-                                {{#each spatial.zones}}
-                                <li data-zone="{{.}}">{{.}}</li>
-                                {{/each}}
-                        </ul>
-                        <ul class="tags">
-                                {{#each tags}}
-                                <li><a title="{{.}}" href="https://www.data.gouv.fr/fr/search/?tag={{.}}">{{.}}</a></li>
-                                {{/each}}
-                        </ul>
-                </div>
-
+            <div class="info">
+                <h3>{{_ Informations}}</h3>
+                <ul>
+                    <li title="{{_ License}}" rel="tooltip">
+                        <i class="fa fa-copyright"></i>
+                        <!--a href="http://opendatacommons.org/licenses/odbl/summary/"-->
+                        {{_ license}}
+                        <!--/a-->
+                    </li>
+                    <li title="{{_ Frequency}}" rel="tooltip">
+                        <span class="fa fa-clock-o"></span>
+                        {{_ frequency}}
+                    </li>
+                    <li title="{{_ Spatial granularity}}"  rel="tooltip">
+                        <span class="fa fa-bullseye"></span>
+                        {{_ spatial.granularity}}
+                    </li>
+                </ul>
+                <ul class="spatial_zones">
+                    {{#each spatial.zones}}
+                    <li data-zone="{{.}}">{{.}}</li>
+                    {{/each}}
+               </ul>
+                <ul class="tags">
+                    {{#each tags}}
+                    <li><a title="{{.}}" href="https://www.data.gouv.fr/fr/search/?tag={{.}}">
+                        {{.}}
+                    </a>
+                </li>
+                {{/each}}
+            </ul>
+            <div class="Metaclic-clear">
+            </div>
+          </div>
         </div>
+    </div>
 </script>
 ```
 ##  exemple de personnalisation
