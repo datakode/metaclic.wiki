@@ -45,25 +45,47 @@ voici les identifiants et templates par défaut utilisés:
 ```
 <script id='metaclic_template_datasetsForm' type="text/x-handlebars-template">
         <div class="datasetsForm">
-                <form action="" method="get">
-                        <div><label></label><input type="text" name="q" value="{{q}}" placeholder="Rechercher des données" class="form-control"></input></div>
-                        {{#ifCount orgs ">" 1 }}
-                        <div>
-                        {{else}}
-                        <div class="hidden">
-                                {{/ifCount}}
-                                <label>Organisme</label><select name="organizations" class="form-control">
-                                {{#each orgs}}
-                                {{#ifCond id "==" ../organization}}
-                                <option value="{{id}}" selected>{{name}}</option>
-                                {{else}}
-                                <option value="{{id}}">{{name}}</option>
-                                {{/ifCond}}
-                                {{/each}}
-                        </select></div>
-                </form>
-        </div>
-        <br>
+ <form action="" method="get">
+    <input type="hidden" name="option" value="com_metaclic"></input>
+    <input type="hidden" name="view" value="metaclic"></input>
+    <div><label>&nbsp;</label><input type="text" name="q" value="{{q}}" placeholder="Rechercher des données" class="form-control"></input></div>
+        {{#ifCount orgs ">" 1 }}
+    <div> 
+        {{else}}
+    <div class="hidden">
+        {{/ifCount}} 
+       </div>
+    </form>
+    <div class="selected_facets">
+<ul class="tags">
+   {{#if organization}}
+   {{#if organization_name}}
+   {{#ifNotall organization "|"}}
+       <li><a title="{{_ 'fermer'}}" href="#" class="facet-remove facet-organization" data-removeOrganization="organization"> {{organization_name}} &times;</a></li>
+   {{/ifNotall}}
+   {{/if}}
+   {{/if}}
+   {{#if tags}}
+   {{#each tags}}
+       <li><a title="{{_ 'fermer'}}" href="#" class="facet-remove facet-tag" data-removeTag="{{.}}"><i class="fa fa-tags fa-fw"></i> {{.}} &times;</a></li>
+   {{/each}}
+   {{/if}}
+   {{#if license}}
+       <li><a title="{{_ 'fermer'}}" href="#" class="facet-remove facet-license" data-removeParam="license"><i class="fa fa-copyright fa-fw"></i> {{license}} &times;</a></li>
+   {{/if}}
+   {{#if geozone}}
+       <li><a title="{{_ 'fermer'}}" href="#" class="facet-remove facet-geozone" data-removeParam="geozone"><i class="fa fa-map-marker fa-fw"></i> {{geozone}} &times;</a></li>
+   {{/if}}
+   {{#if granularity}}
+       <li><a title="{{_ 'fermer'}}" href="#" class="facet-remove facet-granularity" data-removeParam="granularity"><i class="fa fa-bullseye  fa-fw"></i> {{granularity}} &times;</a></li>
+   {{/if}}
+   {{#if format}}
+       <li><a title="{{_ 'fermer'}}" href="#" class="facet-remove facet-format" data-removeParam="format"><i class="fa fa-file fa-fw"></i> {{format}} &times;</a></li>
+   {{/if}}
+   </div>
+   </ul>
+</div>
+    <br>
 </script>
 ```
 
