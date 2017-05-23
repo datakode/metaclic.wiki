@@ -92,120 +92,248 @@ voici les identifiants et templates par défaut utilisés:
  - **metaclic_template_datasets** (affichage de la liste résultat)
 ```
 <script id='metaclic_template_datasets' type="text/x-handlebars-template">
-        <div class="result-count">{{ total }} résultat(s)</div>
-        {{#ifCond sort "!=" false}}
-        <div class="result-sort form-inline"><label>Trier par</label>
-                <select name="sort" class="form-control">
-                    {{#each sortTypes}}
+ {{#ifCond sort "!=" false}}
+    <div class="result-sort"><label>Trier par</label>
+       <select name="sort" class="form-control">
+            {{#each sortTypes}}
 
-                    {{#ifCond id "==" ../sort}}
-                    <option value="{{id}}" selected>{{name}}</option>
-                    {{else}}
-                    <option value="{{id}}">{{name}}</option>
-                    {{/ifCond}}
+            {{#ifCond id "==" ../sort}}
+            <option value="{{id}}" selected>{{name}}</option>
+            {{else}}
+            <option value="{{id}}">{{name}}</option>
+            {{/ifCond}}
 
-                    {{/each}}
-                </select>
-                <a href="#" class="sortdirection">
-                    {{#ifCond sortDesc "==" true}}
-                    <i class="fa fa-sort-alpha-desc"></i>
-                    {{else}}
-                    <i class="fa fa-sort-alpha-asc"></i>
-                    {{/ifCond}}
-                </a>
-        </div>
-        {{/ifCond}}
-        <ul class="search-results">
-                {{#each data}}
-                <li class="search-result dataset-result" data-dataset="{{id}}">
-                    <a href="{{ page }}" title="{{  organization.name }}"  data-dataset="{{id}}">
+            {{/each}}
+       </select>
+       <a href="#" class="sortdirection">
+            {{#ifCond sortDesc "==" true}}
+            <i class="fa fa-sort-alpha-desc"></i>
+            {{else}}
+            <i class="fa fa-sort-alpha-asc"></i>
+            {{/ifCond}}
+       </a>
+</div>
+{{/ifCond}}
 
-                        <div class="result-logo pull-left">
-                            <img alt="" src="{{organization.logo}}" width="70" height="70">
-                        </div>
-                        {{#if organization.public_service }}
-                        <img alt="certified" class="certified" rel="popover" data-title="{{_ 'certified_public_service'}}" data-content="{{_ 'the_identity_of_this_public_service_public_is_certified_by_etalab'}}" data-container="body" data-trigger="hover"/>
-                        {{/if}}
-                        <div class="result-body ellipsis-dot is-truncated" style="word-wrap: break-word;">
-                            <h4 class="result-title">{{title}}</h4>
+<div class="result-count">{{ total }} résultat(s)</div>
 
-                            <div class="result-description">
-                                {{mdshort description 128}}
-                            </div>
-                        </div>
+<div class="metaclic-row">
+{{#ifCond facets "!=" undefined}}
+<div class="Metaclic-results">
+{{else}}
+<div class="Metaclic-results Metaclic-results-full">
+{{/ifCond}}
 
-                        </a>
-                        <ul class="list-inline result-infos">
-                                {{#if temporal_coverage }}
-                                <li>
-                                    <span class="" rel="tooltip"
-                                    data-placement="top" data-container="body"
-                                    title="{{_ 'temporal_coverage'}}">
-                                    <span class="fa fa-calendar fa-fw"></span>
-                                    {{dt temporal_coverage.start format='L' }} {{_ 'to'}} {{dt temporal_coverage.end format='L' }}
-                                    </span>
-                                </li>
-                                {{/if}}
 
-                                {{#if frequency }}
-                                <li>
-                                        <span class="" rel="tooltip"
-                                        data-placement="top" data-container="body"
-                                        title="{{_ 'Update frequency' }}">
-                                        <span class="fa fa-clock-o fa-fw"></span>
-                                        {{_ frequency }}
-                                        </span>
-                                </li>
-                                {{/if}}
+    <ul class="search-results">
+        {{#each data}}
+        <li class="search-result dataset-result" data-dataset="{{id}}">
+            <a href="{{ page }}" title="{{  organization.name }}"  data-dataset="{{id}}">
 
-                                {{#if spatial.territories }}
-                                <li>
-                                        <span class="" rel="tooltip"
-                                        data-placement="top" data-container="body"
-                                        title="{{_ 'Spatial coverage'}}">
-                                        <span class="fa fa-map-marker fa-fw"></span>
-                                        {{_ spatial.territories.0.name }}
-                                </span>
-                                </li>
-                                {{/if}}
-
-                                {{#if spatial.granularity }}
-                                <li>
-                                        <span class="" rel="tooltip"
-                                        data-placement="top" data-container="body"
-                                        title="{{_ 'Spatial granularity'}}">
-                                        <span class="fa fa-bullseye fa-fw"></span>
-                                        {{_ spatial.granularity }}
-                                </span>
-                                </li>
-                                {{/if}}
-
-                                <li>
-                                        <span class="" rel="tooltip"
-                                        data-placement="top" data-container="body"
-                                        title="{{_ 'Reuses'}}">
-                                        <span class="fa fa-retweet fa-fw"></span>
-                                        {{default metrics.reuses 0 }}
-                                </span>
-                                </li>
-
-                                <li>
-                                        <span class="" rel="tooltip"
-                                        data-placement="top" data-container="body"
-                                        title="{{_ 'Followers'}}">
-                                        <span class="fa fa-star fa-fw"></span>
-                                        {{default metrics.followers 0 }}
-                                </span>
-                                </li>
-
-                        </ul>
-                </li>
-                {{/each}}
-        </ul>
-        <div class="text-center">
-                <div class="pagination">
-                    {{{ paginate page total page_size }}}
+                <div class="result-logo">
+                    <img alt="" src="{{organization.logo}}" >
                 </div>
+                    {{#if organization.public_service }}
+                        <img alt="certified"
+                            class="certified" rel="popover"
+                            data-title="{{_ 'certified_public_service'}}"
+                            data-content="{{_ 'the_identity_of_this_public_service_public_is_certified_by_etalab'}}"
+                            data-container="body" data-trigger="hover"/>
+                        {{/if}}
+                <div class="result-body">
+                    <h4 class="result-title">{{title}}</h4>
+
+                    <div class="result-description">
+                        {{mdshort description 128}}</div></div>
+
+                </a><ul class="result-infos">
+
+                    {{#if temporal_coverage }}
+                        <li>
+                            <span rel="tooltip"
+                                data-placement="top" data-container="body"
+                                title="{{_ 'temporal_coverage'}}">
+                                <span class="fa fa-calendar fa-fw"></span>
+                                {{dt temporal_coverage.start format='L' }} {{_ 'to'}} {{dt temporal_coverage.end format='L' }}
+                            </span>
+                        </li>
+                    {{/if}}
+
+                    {{#if frequency }}
+                        <li>
+                            <span rel="tooltip"
+                                data-placement="top" data-container="body"
+                                title="{{_ 'Update frequency' }}">
+                                <span class="fa fa-clock-o fa-fw"></span>
+                                {{_ frequency }}
+                            </span>
+                        </li>
+                    {{/if}}
+
+                    {{#if spatial.territories }}
+                        <li>
+                            <span rel="tooltip"
+                                data-placement="top" data-container="body"
+                                title="{{_ 'Spatial coverage'}}">
+                                <span class="fa fa-map-marker fa-fw"></span>
+                                {{_ spatial.territories.0.name }}
+                            </span>
+                        </li>
+                    {{/if}}
+
+                    {{#if spatial.granularity }}
+                        <li>
+                            <span rel="tooltip"
+                                data-placement="top" data-container="body"
+                                title="{{_ 'Spatial granularity'}}">
+                                <span class="fa fa-bullseye fa-fw"></span>
+                                {{_ spatial.granularity }}
+                            </span>
+                        </li>
+                    {{/if}}
+
+                    <li>
+                        <span rel="tooltip"
+                            data-placement="top" data-container="body"
+                            title="{{_ 'Reuses'}}">
+                            <span class="fa fa-retweet fa-fw"></span>
+                            {{default metrics.reuses 0 }}
+                        </span>
+                    </li>
+
+                    <li>
+                        <span rel="tooltip"
+                            data-placement="top" data-container="body"
+                            title="{{_ 'Followers'}}">
+                            <span class="fa fa-star fa-fw"></span>
+                            {{default metrics.followers 0 }}
+                        </span>
+                    </li>
+
+                </ul>
+        </li>
+    {{/each}}
+    </ul>
+</div>
+
+{{#ifCond facets "!=" undefined}}
+<div class="Metaclic-facets">
+
+{{#ifCond facets.organization "!=" undefined}}
+{{#if facets.organization}}
+<div class="facet-panel">
+    <div class="facet-panel-heading"><i class="fa fa-tags fa-fw"></i> Organisme</div>
+    <ul data-limitlist=5>
+       {{#each facets.organization}}
+       <a href="#" data-addID="{{this.[0]._id.$oid}}">
+       <span>{{this.[1]}}</span>
+       {{this.[0].name}}
+       </a>
+       {{/each}}
+    </ul>
+</div>
+{{/if}}
+{{/ifCond}}
+
+{{#ifCond facets.tag "!=" undefined}}
+{{#if facets.tag}}
+<div class="facet-panel">
+    <div class="facet-panel-heading"><i class="fa fa-tags fa-fw"></i> Tags</div>
+    <ul data-limitlist=5>
+       {{#each facets.tag}}
+
+       <a href="#" data-addTag="{{this.[0]}}">
+       <span>{{this.[1]}}</span>
+       {{this.[0]}}
+       </a>
+       {{/each}}
+    </ul>
+</div>
+{{/if}}
+{{/ifCond}}
+{{#ifCond facets.license "!=" undefined}}
+{{#if facets.license}}
+<div class="facet-panel">
+    <div class="facet-panel-heading"><i class="fa fa-copyright fa-fw"></i> Licences</div>
+    <ul data-limitlist=5>
+       {{#each facets.license}}
+
+       <a href="#" data-addLicense="{{this.[0]._id}}">
+       <span>{{this.[1]}}</span>
+       {{this.[0].title}}
+       </a>
+       {{/each}}
+    </ul>
+</div>
+{{/if}}
+{{/ifCond}}
+
+    //couverture temporelle
+
+{{#ifCond facets.geozone "!=" undefined}}
+{{#if facets.geozone}}
+<div class="facet-panel">
+    <div class="facet-panel-heading"><i class="fa fa-map-marker fa-fw"></i> Couverture spatiale</div>
+    <ul data-limitlist=5>
+       {{#each facets.geozone}}
+
+       <a class="geozone-to-load" href="#" data-addGeozone="{{this.[0]._id}}">
+       <span>{{this.[1]}}</span>
+       {{this.[0]._id}} ({{this.[0].code}})
+       </a>
+       {{/each}}
+    </ul>
+</div>
+{{/if}}
+{{/ifCond}}
+
+
+
+{{#ifCond facets.granularity "!=" undefined}}
+{{#if facets.granularity}}
+<div class="facet-panel">
+    <div class="facet-panel-heading"><i class="fa fa-bullseye fa-fw"></i> Granularité territoriale</div>
+    <ul data-limitlist=5>
+       {{#each facets.granularity}}
+
+       <a href="#" data-addGranularity="{{this.[0]}}">
+       <span>{{this.[1]}}</span>
+       {{_ this.[0]}}
+       </a>
+       {{/each}}
+    </ul>
+</div>
+{{/if}}
+{{/ifCond}}
+
+
+{{#ifCond facets.format "!=" undefined}}
+{{#if facets.format}}
+<div class="facet-panel">
+    <div class="facet-panel-heading"><i class="fa fa-file fa-fw"></i> Formats</div>
+    <ul data-limitlist=5>
+       {{#each facets.format}}
+
+       <a href="#" data-addFormat="{{this.[0]}}">
+       <span>{{this.[1]}}</span>
+       {{_ this.[0]}}
+       </a>
+       {{/each}}
+    </ul>
+</div>
+{{/if}}
+{{/ifCond}}
+
+    // reuse
+
+
+</div>
+{{/ifCond}}
+
+</div>
+
+        <div class="metaclic-pagination">
+            {{{ paginate page total page_size }}}
         </div>
 </script>
 ```
